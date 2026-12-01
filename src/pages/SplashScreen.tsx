@@ -1,7 +1,17 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export const SplashScreen: React.FC = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      navigate('/welcome', { replace: true })
+    }, 3000)
+
+    return () => window.clearTimeout(timer)
+  }, [navigate])
+
   return (
     <main className="min-h-screen w-full max-w-[430px] mx-auto bg-primary text-on-primary relative overflow-hidden flex flex-col items-center justify-between px-xl py-2xl">
       {/* Subtle leaf-inspired decorative background treatment */}
@@ -49,19 +59,13 @@ export const SplashScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Bottom Entry Action */}
-      <footer className="relative z-10 w-full flex flex-col items-center gap-md pb-md">
-        <div className="flex items-center gap-sm text-light-sage">
-          <span className="w-2 h-2 rounded-full bg-light-sage" />
-          <span className="w-2 h-2 rounded-full bg-secondary" />
-          <span className="w-2 h-2 rounded-full bg-secondary" />
+      {/* Bottom Loading Dots */}
+      <footer className="relative z-10 w-full flex flex-col items-center pb-md">
+        <div className="flex items-center gap-sm text-light-sage" aria-label="Loading">
+          <span className="w-2 h-2 rounded-full bg-light-sage animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
         </div>
-        <Link
-          to="/welcome"
-          className="font-label text-label-md text-light-sage hover:text-on-primary transition-colors duration-state-change"
-        >
-          Tap to continue
-        </Link>
       </footer>
     </main>
   )
